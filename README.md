@@ -166,7 +166,9 @@ python scripts/fix_poster_qr.py --all --dry-run
 
 ## 🧪 本地运行（调试 / 手动出刊）
 
-需要 Python 3 与 `requirements.txt` 依赖：
+需要 **Python 3.12** 与 `requirements.txt` 依赖（云端 Actions 已固定为 3.12）：
+
+> 为什么固定版本：`requirements.txt` 中 `Pillow==10.4.0` 在 PyPI 最高只提供到 cp313 的预编译 wheel。Python 3.14 会退化为源码编译，缺少 jpeg 开发头文件时报 `RequiredDependencyException: jpeg`，导致 `pip install` 失败。本地若用 3.14，请先升级 Pillow 到支持 3.14 的版本并安装 `libjpeg-dev`，或改用 3.12。
 
 ```bash
 pip install -r requirements.txt

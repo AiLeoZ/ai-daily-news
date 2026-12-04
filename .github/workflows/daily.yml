@@ -31,16 +31,23 @@ jobs:
       date: ${{ steps.cfg.outputs.date }}
     steps:
       - name: 检出仓库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
+
+      # 固定 Python 3.12：Pillow==10.4.0 在 PyPI 最高只有 cp313 wheel，
+      # Python 3.14 会退化为源码编译并因缺 jpeg 头文件失败（ubuntu-latest 2026-11 起切到 3.14）。
+      - name: 设置 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: 安装 Python 依赖与中文字体
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk || \
           sudo apt-get install -y -qq fonts-wqy-zenhei
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
 
       - name: 确定日期
         id: cfg
